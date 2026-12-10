@@ -1,6 +1,20 @@
-# FlowLogo
+# Flow Logo Remover
 
 Ứng dụng web **100% client-side (offline trên trình duyệt)** chuyên dùng để **xóa watermark ngôi sao 4 cánh (Google Flow / Gemini)** và giữ nguyên toàn bộ metadata gốc của ảnh khi xuất cùng định dạng.
+
+![Giao diện chính Flow Logo Remover — So sánh Trước / Sau](./docs/images/studio-split.png)
+
+## So sánh Trước / Sau (Phóng to 3× vùng góc logo)
+
+Ảnh mẫu dưới đây minh họa quá trình tự động nhận diện tâm, bán kính, độ mở cánh sao và khôi phục nền bằng **Reverse Alpha Blending + Làm mịn viền giữ nét** trong khi vẫn giữ nguyên metadata gốc:
+
+![So sánh Trước / Sau khi xóa logo Flow](./docs/images/before-after-grid.png)
+
+## Chế độ Soi góc logo 4× & Tinh chỉnh thủ công
+
+Chế độ **Soi góc logo 4×** chia đôi trực tiếp ngay tại tâm watermark để đối chiếu từng pixel Trước / Sau, đồng thời hỗ trợ kéo khung tâm màu xanh nếu cần tinh chỉnh tọa độ thủ công:
+
+![Chế độ Soi góc logo 4× trên Flow Logo Remover](./docs/images/studio-loupe.png)
 
 ## Tính năng chính
 

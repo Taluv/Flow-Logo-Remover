@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
         <div className="flex items-baseline gap-2.5 min-w-0">
           <h1 className="text-base font-bold tracking-tight text-zinc-100">
-            FlowLogo
+            Flow Logo Remover
           </h1>
           <span className="hidden sm:inline-block text-xs text-zinc-400 truncate">
             Xóa Logo Google Flow &amp; Gemini

@@ -267,7 +267,7 @@ export async function downloadAllAsZip(
     compressionOptions: { level: 4 },
   });
   const stamp = new Date().toISOString().slice(0, 10);
-  downloadBlob(zipBlob, `flowlogo_xoa_logo_${stamp}.zip`);
+  downloadBlob(zipBlob, `flow_logo_remover_${stamp}.zip`);
 }
 
 interface DirectoryPickerWindow extends Window {
