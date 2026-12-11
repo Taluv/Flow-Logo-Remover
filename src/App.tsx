@@ -13,7 +13,9 @@ import {
   renderCleanedImage,
   resolveOutputMime,
   saveAllToDirectory,
+  shareImageBlob,
   supportsDirectoryPicker,
+  supportsNativeFileShare,
   type ExportOptions,
   type ImageItemState,
 } from './lib/imageProcessor';
@@ -28,9 +30,7 @@ const SUPPORTED_EXT_RE = /\.(jpe?g|png|webp)$/i;
 
 function isImageFile(file: File): boolean {
   return (
-    file.type.startsWith('image/jpeg') ||
-    file.type.startsWith('image/png') ||
-    file.type.startsWith('image/webp') ||
+    file.type.startsWith('image/') ||
     SUPPORTED_EXT_RE.test(file.name)
   );
 }
@@ -380,6 +380,27 @@ export default function App() {
     showToast(`Đã tải xuống ${name}`);
   };
 
+  const handleShareCurrent = async () => {
+    if (!selectedItem) return;
+    const rendered = await renderCleanedImage(selectedItem, exportOptions);
+    const mime = resolveOutputMime(
+      selectedItem.originalMime,
+      exportOptions.outputFormat,
+    );
+    const name = buildCleanFilename(
+      selectedItem.file.name,
+      mime,
+      exportOptions.filenameSuffix,
+    );
+    const status = await shareImageBlob(rendered.cleanedBlob, name, mime);
+    if (status === 'shared') {
+      showToast(`Đã mở bảng Lưu / Chia sẻ ${name}`);
+    } else if (status === 'unsupported') {
+      downloadBlob(rendered.cleanedBlob, name);
+      showToast(`Đã tải xuống ${name}`);
+    }
+  };
+
   const handleDownloadZip = async () => {
     if (items.length === 0) return;
     setIsExporting(true);
@@ -435,13 +456,13 @@ export default function App() {
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      className="h-screen w-screen overflow-hidden flex flex-col bg-zinc-950 text-zinc-100 relative"
+      className="min-h-dvh lg:h-screen w-full lg:overflow-hidden flex flex-col bg-zinc-950 text-zinc-100 relative"
     >
       {/* Hidden File & Folder Pickers */}
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        accept="image/*"
         multiple
         className="hidden"
         onChange={(e) => {
@@ -502,6 +523,7 @@ export default function App() {
                   item={selectedItem}
                   exportOptions={exportOptions}
                   itemCount={items.length}
+                  canShareFile={supportsNativeFileShare()}
                   onToggleRemoveLogo={handleToggleRemoveLogo}
                   onChangePreset={handleChangePreset}
                   onChangeParams={handleChangeParams}
@@ -509,6 +531,7 @@ export default function App() {
                   onApplyParamsToAll={handleApplyParamsToAll}
                   onChangeExportOptions={handleChangeExportOptions}
                   onDownloadCurrent={handleDownloadCurrent}
+                  onShareCurrent={handleShareCurrent}
                 />
               </>
             )}
@@ -539,7 +562,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-medium text-zinc-100 shadow-xl">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-medium text-zinc-100 shadow-xl text-center sm:text-left">
           {toast}
         </div>
       )}
