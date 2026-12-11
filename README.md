@@ -26,19 +26,27 @@ Chế độ **Soi góc logo 4×** chia đôi trực tiếp ngay tại tâm water
   - **Soi góc logo 4×** hỗ trợ kéo trực tiếp khung tâm để tinh chỉnh tọa độ
 - **Xử lý hàng loạt**: Kéo thả nhiều ảnh hoặc cả thư mục, xuất từng ảnh, tải về file **ZIP**, hoặc lưu trực tiếp vào thư mục (trên Chrome/Edge).
 
-## Chạy trên máy (Local)
+## Cách 1 — Chạy ngay bằng 1 file duy nhất (Không cần cài Node.js)
+
+Phù hợp nhất để gửi cho người khác hoặc mở nhanh trên bất kỳ máy nào:
+
+1. Tải file [`Flow-Logo-Remover.html`](./Flow-Logo-Remover.html) (bấm vào tên file trên GitHub rồi chọn **Download raw file** `↓`, hoặc tải cả ZIP rồi giải nén).
+2. **Bấm đúp chuột** vào `Flow-Logo-Remover.html` để mở trực tiếp bằng Chrome / Edge / Firefox — chạy 100% offline, không cần cài Node.js hay chạy `start.bat`.
+
+## Cách 2 — Chạy trên máy bằng Node.js (Local)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Hoặc trên Windows, chạy trực tiếp file `start.bat`.
+Hoặc trên Windows, giải nén thư mục rồi chạy trực tiếp file `start.bat`.
 
-Build bản production:
+Build bản production (`dist/`) hoặc đóng gói lại 1 file HTML độc lập (`Flow-Logo-Remover.html`):
 
 ```bash
 npm run build
+npm run build:singlefile
 ```
 
 ## Deploy miễn phí (Vercel / Cloudflare Pages / Netlify / GitHub Pages)
